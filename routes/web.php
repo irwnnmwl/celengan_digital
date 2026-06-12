@@ -13,6 +13,7 @@ Route::post('/logout',[AuthController::class,'logout'])->name('logout.process');
 //protect halaman products supaya tidak bisa diakses tanpa login
 Route::middleware('auth')->group(function(){
     Route::resource('products',ProductController::class);
+
 });
     
 
