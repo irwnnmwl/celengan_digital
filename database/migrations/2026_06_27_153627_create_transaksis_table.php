@@ -11,12 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('products', function (Blueprint $table) {
+        Schema::create('transaksis', function (Blueprint $table) {
             $table->id();
-            $table->integer('nama_barang');
-            $table->integer('harga');
-            $table->integer('stok');
-            $table->text('deskripsi');
+            $table->foreignId('tabungan_id')->constrained()->onDelete('cascade');
+        $table->enum('jenis', ['setor', 'tarik']);
+        $table->bigInteger('jumlah');
+        $table->text('catatan')->nullable();
             $table->timestamps();
         });
     }
@@ -26,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('products');
+        Schema::dropIfExists('transaksis');
     }
 };

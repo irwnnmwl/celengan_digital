@@ -1,31 +1,46 @@
-<nav class="bg-white shadow-sm mb-6">
-    <div class="w-full px-6 py-3 flex justify-between items-center">
-        <div class="flex items-center gap-8">
-            {{-- menu products --}}
-            <span class="font-bold text-lg text-blue-600 tracking-wide">TokoHandphone</span>
-            <div class="flex gap-5 text-sm font-medium">
-                <a href="{{ route('products.index') }}"
-                    class="{{ request()->routeIs('products.index')?
-                    'text-blue-500 border-b-2 border-blue-500 pb-1':
-                    'text-gray-500 hover:text-blue-500'}}
-                    flex items-center gap-1">
-                    <span class="material-icons text-base">inventory_2</span>
-                    Item
-                </a>
-                {{-- menu transaksi --}}
-                <a href="#" class="text-gray-500 hover:text-blue-500 flex items-center gap-1 transition">
-                    <span class="material-icons text-base">receipt_long</span>
-                    Transaksi
-                </a>
-            </div>
+<nav class="navbar navbar-expand-md navbar-dark bg-dark shadow-sm">
+    <div class="container">
+        <!-- Brand / Logo -->
+        <a class="navbar-brand fw-bold" href="{{ url('/tabungan') }}">
+            🏦 Celengan Digital
+        </a>
+
+        <!-- Toggle Button untuk Mobile -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Menu Navbar -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <!-- Menu Tabungan -->
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('tabungan.*') ? 'active' : '' }}" 
+                       href="{{ route('tabungan.index') }}">
+                        <i class="fa-solid fa-piggy-bank"></i> Tabungan
+                    </a>
+                </li>
+
+                <!-- Dropdown User -->
+                @auth
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" 
+                       data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="fa-solid fa-user-circle"></i> {{ Auth::user()->name }}
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                        <li>
+                            <form action="{{ route('logout.process') }}" method="POST" class="d-inline">
+                                @csrf
+                                <button type="submit" class="dropdown-item text-danger">
+                                    <i class="fa-solid fa-sign-out-alt"></i> Logout
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </li>
+                @endauth
+            </ul>
         </div>
-         {{-- logout --}}
-        <form action="{{ route('logout.process') }}" method="post">
-            @csrf
-            <button type="submit" class="text-gray-500 hover:text-red-500 font-medium flex items-center gap-1 transition">
-                <span class="material-icons text-base">logout</span>
-                 Keluar
-             </button>
-        </form>
     </div>
 </nav>

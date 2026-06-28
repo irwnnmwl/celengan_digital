@@ -25,7 +25,7 @@ class AuthController extends Controller
         if (Auth::attempt($akun)) {
             //buat session
             $request->session()->regenerate();
-            return redirect()->route('products.index');
+            return redirect()->route('tabungan.index');
         }
         //jika email/password salah kembalikan ke login dengan pesan error
         return back()->withErrors(['login_error'=> 'email atau password salah']);
